@@ -1,0 +1,21 @@
+{
+    "owner": 656132997422252042,
+    "roomba_allowed_servers": [1175092631139794975],
+
+    "host_server": {
+        "guild_id": 1175092631139794975,
+        "verify_channel": 1581224251803959436,
+        "verify_msg": 1581224749223252164,
+        "roles": [],
+        "welcome": 1581224251803959436,
+        "join_logs": 1581224251803959436
+    },
+
+    "commands": {
+        "find": {
+            "limit": 30,
+            "refetch_ratio": 0.5,
+            "yuri_tags": ["yuri", "height_difference", "sort:random"]
+        }
+    }
+}
