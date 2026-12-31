@@ -1,5 +1,6 @@
 use poise::Command;
 
+mod display;
 mod moderation;
 mod verification;
 
@@ -9,6 +10,7 @@ pub fn get() -> Vec<Command<Data, Error>> {
 
     commands.extend(moderation::register());
     commands.extend(verification::register());
+    commands.extend(display::register());
 
     return commands;
 }
