@@ -12,7 +12,7 @@ use crate::utils::{
 #[poise::command(
     slash_command,
     prefix_command,
-    subcommands("lesbian", "gay", "straight", "bi"),
+    subcommands("lesbian", "gay", "straight", "bi", "pan"),
     install_context = "User",
     interaction_context = "Guild|BotDm|PrivateChannel"
 )]
