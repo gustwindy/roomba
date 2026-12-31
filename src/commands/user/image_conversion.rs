@@ -151,6 +151,18 @@ async fn bi(ctx: Context<'_>, user: Option<User>, file: Option<Attachment>) -> R
     Ok(())
 }
 
+/// adds a pan ring around an image/someone's pfp
+#[poise::command(
+    slash_command,
+    prefix_command,
+    install_context = "User",
+    interaction_context = "Guild|BotDm|PrivateChannel"
+)]
+async fn pan(ctx: Context<'_>, user: Option<User>, file: Option<Attachment>) -> Result<(), Error> {
+    lazy_pfp("pan", ctx, user, file).await?;
+    Ok(())
+}
+
 pub fn register() -> Vec<Command<Data, Error>> {
     vec![image()]
 }
