@@ -1,7 +1,7 @@
 use base64::{Engine, engine::general_purpose::STANDARD};
 use libvips::{
     VipsImage,
-    ops::{Kernel, ResizeOptions, resize_with_opts},
+    ops::{ExtractBandOptions, Kernel, ResizeOptions, extract_band_with_opts, resize_with_opts},
 };
 use poise::{
     Command, CreateReply,
@@ -77,7 +77,17 @@ async fn image(ctx: Context<'_>, image: Attachment) -> Result<(), Error> {
             },
         )?;
 
-        Ok::<Vec<u8>, Error>(resized.image_write_to_buffer(".png")?)
+        Ok::<Vec<u8>, Error>(
+            extract_band_with_opts(
+                &resized,
+                0,
+                &ExtractBandOptions {
+                    n: 3,
+                    ..Default::default()
+                },
+            )?
+            .image_write_to_buffer(".png")?,
+        )
     })
     .await??;
 
